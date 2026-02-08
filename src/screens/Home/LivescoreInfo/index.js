@@ -180,7 +180,7 @@ const LiveScoreInfo = ({
 	}
 
 //	console.log("JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ");
-	console.log(match.matchType);
+	// console.log(match.matchType, "from livescore info index");
 //	console.log("PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP");
 
 	const l = `${shortScoreCard.remainingball} বলে ${shortScoreCard.remainingrun} রান দরকার`;

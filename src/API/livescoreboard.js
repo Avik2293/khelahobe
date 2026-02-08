@@ -17,7 +17,9 @@ const fetchInnings = ({ slug, inningsNo }) => axiosGet(apiUrls.FETCH_INNINGS, {}
 );
 
 const fetchEndOfOver = ({ slug }) => axiosGet(apiUrls.FETCH_END_OF_OVER, {}, slug).then(
-	response => console.log(response) || response.data,
+	response =>
+		// console.log(response, "from run live score board") 
+		"" || response.data,
 	err => {
 		return Promise.reject(() => ({
 			message: err,

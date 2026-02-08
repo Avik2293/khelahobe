@@ -1,11 +1,12 @@
-import { StatusBar } from 'expo-status-bar';
-import React, { 
-	useState, 
+// import { StatusBar } from 'expo-status-bar';
+import { StatusBar } from 'react-native';
+import React, {
+	useState,
 } from 'react';
-import { 
-	FlatList, 
-	Text, 
-	View, 
+import {
+	FlatList,
+	Text,
+	View,
 } from 'react-native';
 import uuid from 'react-native-uuid';
 import _ from "lodash";
@@ -18,30 +19,30 @@ export default function App({
 }) {
 
 	const columns = [
-		"বোলার",	
-		"ওভার",	
-		"মেইডেন",	
-		"রান",	
-		"উইকেট",	
-		"ওয়াইড",	
-		"নোবল",	
+		"বোলার",
+		"ওভার",
+		"মেইডেন",
+		"রান",
+		"উইকেট",
+		"ওয়াইড",
+		"নোবল",
 		"ইকোনমি",
 	]
-  
+
 	const tableHeader = () => (
-		<View style={styles.tableHeader}>  
-			<View style={{...styles.columnRowName}}>
+		<View style={styles.tableHeader}>
+			<View style={{ ...styles.columnRowName }}>
 				<Text style={{
 					...styles.columnRowNameText,
-					color:'white',
+					color: 'white',
 				}}>
 					{columns[0]}
 				</Text>
 			</View>
-			<View style={{...styles.columnRowNumberItems}}>
+			<View style={{ ...styles.columnRowNumberItems }}>
 				<Text style={{
 					...styles.columnRowNumberItemsText,
-					color:'white',
+					color: 'white',
 				}}>
 					{columns[1]}
 				</Text>
@@ -49,7 +50,7 @@ export default function App({
 			<View style={styles.columnRowNumberItems}>
 				<Text style={{
 					...styles.columnRowNumberItemsText,
-					color:'white',
+					color: 'white',
 				}}>
 					{columns[2]}
 				</Text>
@@ -57,7 +58,7 @@ export default function App({
 			<View style={styles.columnRowNumberItems}>
 				<Text style={{
 					...styles.columnRowNumberItemsText,
-					color:'white',
+					color: 'white',
 				}}>
 					{columns[3]}
 				</Text>
@@ -65,7 +66,7 @@ export default function App({
 			<View style={styles.columnRowNumberItems}>
 				<Text style={{
 					...styles.columnRowNumberItemsText,
-					color:'white',
+					color: 'white',
 				}}>
 					{columns[4]}
 				</Text>
@@ -73,7 +74,7 @@ export default function App({
 			<View style={styles.columnRowNumberItems}>
 				<Text style={{
 					...styles.columnRowNumberItemsText,
-					color:'white',
+					color: 'white',
 				}}>
 					{columns[5]}
 				</Text>
@@ -81,7 +82,7 @@ export default function App({
 			<View style={styles.columnRowNumberItems}>
 				<Text style={{
 					...styles.columnRowNumberItemsText,
-					color:'white',
+					color: 'white',
 				}}>
 					{columns[6]}
 				</Text>
@@ -89,7 +90,7 @@ export default function App({
 			<View style={styles.columnRowNumberItems}>
 				<Text style={{
 					...styles.columnRowNumberItemsText,
-					color:'white',
+					color: 'white',
 				}}>
 					{columns[7]}
 				</Text>
@@ -99,26 +100,28 @@ export default function App({
 
 	return (
 		<View style={styles.container}>
-			<FlatList 
+			<FlatList
 				data={bowling}
 				style={{
-					width:"100%",
-					height:"100%",
-					flex:1,
-					flexDirection:'column',
+					width: "100%",
+					height: "100%",
+					flex: 1,
+					flexDirection: 'column',
 				}}
 				keyExtractor={() => uuid.v4()}
+				// keyExtractor={(item) => item.name}
+				// keyExtractor={(item, index) => item.id?.toString() ?? index.toString()}
 				ListHeaderComponent={tableHeader}
-				renderItem={({item, index})=> {
+				renderItem={({ item, index }) => {
 					return (
 						<View style={{
-							...styles.eachTableRowView, 
+							...styles.eachTableRowView,
 							backgroundColor: index % 2 == 1 ? "white" : "#F0FBFC",
 						}}>
 							<View style={styles.columnRowName}>
 								<Text numberOfLines={0} style={{
-									...styles.columnRowNameText, 
-									fontWeight:"bold",
+									...styles.columnRowNameText,
+									fontWeight: "bold",
 								}}>
 									{item.name}
 								</Text>
@@ -142,34 +145,38 @@ export default function App({
 								</Text>
 							</View>
 
-						<View style={styles.columnRowNumberItems}>
-							<Text style={styles.columnRowNumberItemsText}>
-								{item.wickets}
-							</Text>
-						</View>
+							<View style={styles.columnRowNumberItems}>
+								<Text style={styles.columnRowNumberItemsText}>
+									{item.wickets}
+								</Text>
+							</View>
 
-						<View style={styles.columnRowNumberItems}>
-							<Text style={styles.columnRowNumberItemsText}>
-								{item.wides}
-							</Text>
-						</View>
+							<View style={styles.columnRowNumberItems}>
+								<Text style={styles.columnRowNumberItemsText}>
+									{item.wides}
+								</Text>
+							</View>
 
-						<View style={styles.columnRowNumberItems}>
-							<Text style={styles.columnRowNumberItemsText}>
-								{item.noballs}
-							</Text>
-						</View>
+							<View style={styles.columnRowNumberItems}>
+								<Text style={styles.columnRowNumberItemsText}>
+									{item.noballs}
+								</Text>
+							</View>
 
-						<View style={styles.columnRowNumberItems}>
-							<Text style={styles.columnRowNumberItemsText}>
-								{item.economy}
-							</Text>
+							<View style={styles.columnRowNumberItems}>
+								<Text style={styles.columnRowNumberItemsText}>
+									{item.economy}
+								</Text>
+							</View>
 						</View>
-					</View>
-				)}
+					)
+				}
 				}
 			/>
-			<StatusBar style="auto" />
+			{/* <StatusBar style="auto" /> */}
+			<StatusBar barStyle="dark-content" backgroundColor="#ffffff" />
+			{/* Dark mode */}
+			{/* <StatusBar barStyle="light-content" backgroundColor="#000000" /> */}
 		</View>
 	);
 }

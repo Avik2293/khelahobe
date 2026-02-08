@@ -1,8 +1,9 @@
-import { StatusBar } from 'expo-status-bar';
-import { 
-	FlatList, 
-	Text, 
-	View, 
+// import { StatusBar } from 'expo-status-bar';
+import { StatusBar } from 'react-native';
+import {
+	FlatList,
+	Text,
+	View,
 } from 'react-native';
 import _ from "lodash";
 import uuid from 'react-native-uuid';
@@ -19,69 +20,69 @@ export default function App({
 	out,
 	over,
 }) {
-  
-const columns  = [
-    "ব্যাটার",
-    "বিস্তারিত​",
-    "রান",
-    "বল",
-    "চার",
-    "ছক্কা",
-    "স্ট্রাইক রেট",
-];
 
-  	const tableHeader = () => (
+	const columns = [
+		"ব্যাটার",
+		"বিস্তারিত​",
+		"রান",
+		"বল",
+		"চার",
+		"ছক্কা",
+		"স্ট্রাইক রেট",
+	];
+
+	const tableHeader = () => (
 		<View style={styles.tableHeader}>
 			<View style={styles.columnRowName}>
-				<Text style={{...styles.columnRowNameText,color:'white'}}>
+				<Text style={{ ...styles.columnRowNameText, color: 'white' }}>
 					{columns[0]}
 				</Text>
 			</View>
-			<View style={{...styles.columnRowDetail}}>
-				<Text style={{...styles.columnRowDetailText,color:'white'}}>
+			<View style={{ ...styles.columnRowDetail }}>
+				<Text style={{ ...styles.columnRowDetailText, color: 'white' }}>
 					{columns[1]}
-				​</Text>
+				</Text>
 			</View>
 			<View style={styles.columnRowNumberItems}>
-				<Text style={{...styles.columnRowNumberItemsText,color:'white'}}>
+				<Text style={{ ...styles.columnRowNumberItemsText, color: 'white' }}>
 					{columns[2]}
 				</Text>
 			</View>
 			<View style={styles.columnRowNumberItems}>
-				<Text style={{...styles.columnRowNumberItemsText,color:'white'}}>
+				<Text style={{ ...styles.columnRowNumberItemsText, color: 'white' }}>
 					{columns[3]}
 				</Text>
 			</View>
 			<View style={styles.columnRowNumberItems}>
-				<Text style={{...styles.columnRowNumberItemsText,color:'white'}}>
+				<Text style={{ ...styles.columnRowNumberItemsText, color: 'white' }}>
 					{columns[4]}
 				</Text>
 			</View>
 			<View style={styles.columnRowNumberItems}>
-				<Text style={{...styles.columnRowNumberItemsText,color:'white'}}>
+				<Text style={{ ...styles.columnRowNumberItemsText, color: 'white' }}>
 					{columns[5]}
 				</Text>
 			</View>
 			<View style={styles.strikeRate}>
-				<Text style={{...styles.columnRowNumberItemsText,color:'white'}}>
+				<Text style={{ ...styles.columnRowNumberItemsText, color: 'white' }}>
 					{columns[6]}
 				</Text>
 			</View>
 		</View>
-  )
+	)
 
 	return (
 		<View style={styles.container}>
-			<FlatList 
+			<FlatList
 				data={batting}
-				style={{width:"100%",flex:1,flexDirection:'column',backgroundColor:'green'}}
+				style={{ width: "100%", flex: 1, flexDirection: 'column', backgroundColor: 'green' }}
 				keyExtractor={(item, index) => uuid.v4()}
 				ListHeaderComponent={tableHeader}
-				renderItem={({item, index})=> {
+				renderItem={({ item, index }) => {
 					return (
-						<View style={{...styles.eachTableRowView, backgroundColor: index % 2 == 1 ? "#F0FBFC" : "white"}}>
+						<View style={{ ...styles.eachTableRowView, backgroundColor: index % 2 == 1 ? "#F0FBFC" : "white" }}>
 							<View style={styles.columnRowName}>
-								<Text style={{...styles.columnRowNameText, fontWeight:"bold"}}>
+								<Text style={{ ...styles.columnRowNameText, fontWeight: "bold" }}>
 									{item.name}
 								</Text>
 							</View>
@@ -122,9 +123,9 @@ const columns  = [
 
 			<View style={styles.inningsContainer}>
 
-				<View style={{...styles.eachTableRowView, backgroundColor:'#FFFF',}}>
+				<View style={{ ...styles.eachTableRowView, backgroundColor: '#FFFF', }}>
 					<View style={styles.titleForRun}>
-    					<Text style={{...styles.titleForRunText, fontWeight:"bold"}}>
+						<Text style={{ ...styles.titleForRunText, fontWeight: "bold" }}>
 							মোট রান
 						</Text>
 					</View>
@@ -135,62 +136,61 @@ const columns  = [
 					</View>
 				</View>
 
-				<View style={{...styles.eachTableRowView, backgroundColor:'#FFFF'}}>
+				<View style={{ ...styles.eachTableRowView, backgroundColor: '#FFFF' }}>
 					<View style={styles.titleForExtra}>
-						<Text style={{...styles.titleForExtraText, fontWeight:"bold"}}>
+						<Text style={{ ...styles.titleForExtraText, fontWeight: "bold" }}>
 							অতিরিক্ত
 						</Text>
 					</View>
 					<View style={styles.valueForExtra}>
-    					<Text style={styles.valueForExtraText}>
+						<Text style={styles.valueForExtraText}>
 							{extras}
 						</Text>
-  					</View>
+					</View>
 				</View>
 
 				<View style={styles.fallOfWicketRowView}>
 					<View style={styles.fallOfWicketTitle}>
-    					<Text style={{...styles.fallOfWicketTitleText, fontWeight:"bold"}}>উইকেটের পতন:</Text>
- 					</View>
- 
+						<Text style={{ ...styles.fallOfWicketTitleText, fontWeight: "bold" }}>উইকেটের পতন:</Text>
+					</View>
+
 					<View style={styles.fallOfWicketValue}>
 						{
 							fow
 							&&
 							fow.map(
-							(
-								f, index
-							) => 
-							{
-								let invalidOver = (f.over === 'None' && true) || false;
-								let name = ""
-								if( index == 0 ) {
-									name = (!invalidOver && `(${f.name}, ${dfs(f.over)} ওভার)`) || `(${f.name})`;
-								} else {
-									name = (!invalidOver && `, (${f.name}, ${dfs(f.over)} ওভার)`) || `, (${f.name})`;
+								(
+									f, index
+								) => {
+									let invalidOver = (f.over === 'None' && true) || false;
+									let name = ""
+									if (index == 0) {
+										name = (!invalidOver && `(${f.name}, ${dfs(f.over)} ওভার)`) || `(${f.name})`;
+									} else {
+										name = (!invalidOver && `, (${f.name}, ${dfs(f.over)} ওভার)`) || `, (${f.name})`;
+									}
+									return (
+										<Text
+											style={styles.fallOfWicketValueText}
+											key={uuid.v4()}
+										>
+											{index > 0 ? '' : ''}{f.wicket}-{dfs(f.run)} {name}
+										</Text>
+									)
 								}
-								return (
-								<Text
-									style={styles.fallOfWicketValueText}
-									key={uuid.v4()}
-								>
-								{index > 0 ? '' : ''}{f.wicket}-{dfs(f.run)} {name}
-								</Text>
-								)
-							}
 							)
 						}
 					</View>
-				</View> 
+				</View>
 
-				<View style={{...styles.eachTableRowView, backgroundColor:'#FFFF'}}>
+				<View style={{ ...styles.eachTableRowView, backgroundColor: '#FFFF' }}>
 					<View style={styles.yetToBatTitle}>
-						<Text style={{...styles.yetToBatTitleText, fontWeight:"bold"}}>
+						<Text style={{ ...styles.yetToBatTitleText, fontWeight: "bold" }}>
 							এখনো ব্যাট করেন নি:
 						</Text>
 					</View>
 					<View style={styles.yetToBatValue}>
-    					<Text style={styles.yetToBatValueText}>
+						<Text style={styles.yetToBatValueText}>
 							{
 								didnotbat
 								&&
@@ -206,9 +206,12 @@ const columns  = [
 							}
 						</Text>
 					</View>
-				</View>   
+				</View>
 			</View>
-    		<StatusBar style="auto" />
-    	</View>
-  	);
+			{/* <StatusBar style="auto" /> */}
+			<StatusBar barStyle="dark-content" backgroundColor="#ffffff" />
+			{/* Dark mode */}
+			{/* <StatusBar barStyle="light-content" backgroundColor="#000000" /> */}
+		</View>
+	);
 }

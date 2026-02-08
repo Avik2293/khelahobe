@@ -7,6 +7,8 @@ import YoutubePlayer from "react-native-youtube-iframe";
 import { fetchHighlights } from "../../../../redux/complex-actions/highlights";
 import { getHighlights } from "../../../../redux/reducers/index";
 
+import { styles } from './style';
+
 export default function App() {
 
 	const dispatch = useDispatch();

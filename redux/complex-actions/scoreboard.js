@@ -72,8 +72,8 @@ export const fetchMatchWithInnings = slug => async (dispatch, getState) => {
 
     const inningsIds = getInningsIds(getState(), slug);
 
-    console.log("There should be some innings ids here");
-    console.log(inningsIds.length);
+    // console.log("There should be some innings ids here");
+    // console.log(inningsIds.length);
     if (!Array.isArray(inningsIds) || inningsIds.length === 0) return Promise.reject(
         () => ({
             message: "empty innings info",

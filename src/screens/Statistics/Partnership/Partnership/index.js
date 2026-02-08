@@ -157,41 +157,41 @@ const maxRuns = Math.max(
   ...partnerships.map(partnership => partnership.runs1 + partnership.runs2)
 );
 */
-const App = ({data}) => {
-   console.log("where is partnership");
-  console.log(data);
+const App = ({ data }) => {
+  // console.log("where is partnership");
+  // console.log(data,  "from run partnership index");
 
   const maxRuns = Math.max(
     ...data.partnerships.map(partnership => parseInt(partnership.firstContribution) + parseInt(partnership.secondContribution))
   );
-  
+
   return (
     <SafeAreaView style={styles.container}>
       {/*<Text style={styles.title}>Cricket Partnership Runs</Text>*/}
       {data && data.partnerships.map((partnership, index) => (
         <View key={index} style={styles.partnershipContainer}>
-        <View style={{display:'flex',flexDirection:'row'}}>
-          <Text style={styles.partnershipTextLeft}>{partnership.firstBatsman}</Text>
-          <Text style={styles.totalRunsByBallsText}>{partnership.runs}({partnership.ball})</Text>
-           <Text style={styles.partnershipTextRight}>{partnership.secondBatsman}</Text>
+          <View style={{ display: 'flex', flexDirection: 'row' }}>
+            <Text style={styles.partnershipTextLeft}>{partnership.firstBatsman}</Text>
+            <Text style={styles.totalRunsByBallsText}>{partnership.runs}({partnership.ball})</Text>
+            <Text style={styles.partnershipTextRight}>{partnership.secondBatsman}</Text>
 
           </View>
-          
+
           <View style={styles.runsTextContainer}>
-          <View>
-            {/*<Text style={styles.runsText}>Babim</Text>*/}
-            <Text style={styles.runs1Text}>{partnership.firstContribution}{/*({partnership.ball1})*/}</Text>
-             {/*<Text style={styles.runsText}>{partnership.runs1}</Text>*/}
-            </View> 
-            <View style={styles.progressBarWrapper}>
-              <View style={[styles.progressBar, { flex: parseInt(partnership.firstContribution ) / maxRuns, backgroundColor: '#4caf50',display:'flex', justifyContent:'flex-end' }]} />
-              <View style={[styles.progressBar, { flex: parseInt(partnership.secondContribution ) / maxRuns, backgroundColor: '#2196f3',display:'flex',justifyContent:'flex-start' }]} />
+            <View>
+              {/*<Text style={styles.runsText}>Babim</Text>*/}
+              <Text style={styles.runs1Text}>{partnership.firstContribution}{/*({partnership.ball1})*/}</Text>
+              {/*<Text style={styles.runsText}>{partnership.runs1}</Text>*/}
             </View>
-             <View> 
-             {/*<Text style={styles.runsText}>Sakib</Text>*/}
-            <Text style={styles.runs2Text}>{partnership.secondContribution}{/*({partnership.ball2})*/}</Text>
-            {/*<Text style={styles.runsText}>{partnership.runs2}</Text>*/}
-             </View> 
+            <View style={styles.progressBarWrapper}>
+              <View style={[styles.progressBar, { flex: parseInt(partnership.firstContribution) / maxRuns, backgroundColor: '#4caf50', display: 'flex', justifyContent: 'flex-end' }]} />
+              <View style={[styles.progressBar, { flex: parseInt(partnership.secondContribution) / maxRuns, backgroundColor: '#2196f3', display: 'flex', justifyContent: 'flex-start' }]} />
+            </View>
+            <View>
+              {/*<Text style={styles.runsText}>Sakib</Text>*/}
+              <Text style={styles.runs2Text}>{partnership.secondContribution}{/*({partnership.ball2})*/}</Text>
+              {/*<Text style={styles.runsText}>{partnership.runs2}</Text>*/}
+            </View>
           </View>
         </View>
       ))}
@@ -204,8 +204,8 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    borderColor:'#d3d3d3',
-    borderBottomWidth:1,
+    borderColor: '#d3d3d3',
+    borderBottomWidth: 1,
     //width:'100dvh',
     //backgroundColor:'gray',
     //paddingHorizontal: 20,
@@ -218,41 +218,41 @@ const styles = StyleSheet.create({
   partnershipContainer: {
     width: '100%',
     marginVertical: 10,
-   // flexDirection:'column',
+    // flexDirection:'column',
     //justifyContent:'space-between',
 
   },
   partnershipTextLeft: {
     fontSize: 12,
     marginBottom: 5,
-    textAlign:'left',
-//    backgroundColor:'gray',
-     marginRight:'2rem',
+    textAlign: 'left',
+    //    backgroundColor:'gray',
+    marginRight: '2rem',
   },
   partnershipTextRight: {
     fontSize: 12,
     marginBottom: 5,
-    textAlign:'right',
-//    backgroundColor:'gray',
-     marginLeft:'2rem',
+    textAlign: 'right',
+    //    backgroundColor:'gray',
+    marginLeft: '2rem',
   },
 
   totalRunsByBallsText: {
     fontSize: 12,
     marginBottom: 5,
-   // textAlign:'right',
-//    backgroundColor:'pink',
-    marginLeft:'auto',
-    marginRight:'auto',
+    // textAlign:'right',
+    //    backgroundColor:'pink',
+    marginLeft: 'auto',
+    marginRight: 'auto',
   },
 
   progressBarWrapper: {
     flexDirection: 'row',
-    margin:'0 auto',
+    margin: '0 auto',
     height: 10,
-    width:'60%',
-    justifyContent:'center',
-    alignItems:'center',
+    width: '60%',
+    justifyContent: 'center',
+    alignItems: 'center',
     marginBottom: 5,
     backgroundColor: '',
     borderRadius: 5,
@@ -260,7 +260,7 @@ const styles = StyleSheet.create({
   },
   progressBar: {
     height: '90%',
-    width:"90%",
+    width: "90%",
   },
   runsTextContainer: {
     flexDirection: 'row',
@@ -269,13 +269,13 @@ const styles = StyleSheet.create({
   runs1Text: {
     width: 50,
     textAlign: 'left',
-    fontSize:12,
+    fontSize: 12,
 
   },
   runs2Text: {
     width: 50,
     textAlign: 'right',
-    fontSize:12,
+    fontSize: 12,
 
   },
 });

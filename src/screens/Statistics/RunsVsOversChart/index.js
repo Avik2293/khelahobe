@@ -2,10 +2,10 @@ import React from 'react';
 import { View } from 'react-native';
 import { VictoryChart, VictoryLine, VictoryScatter, VictoryLegend, VictoryTheme } from 'victory-native';
 
-const RunComparisonChart = ( 
-  {data}
+const RunComparisonChart = (
+  { data }
 ) => {
-  console.log(data);
+  // console.log(data, "from run comparison chat");
   const dataA = [
     { over: 1, runs: 6 },
     { over: 2, runs: 2 },
@@ -18,7 +18,7 @@ const RunComparisonChart = (
     { over: 9, runs: 52 },
     { over: 10, runs: 60 }
   ];
-  
+
   const dataB = [
     { over: 1, runs: 5 },
     { over: 2, runs: 10 },
@@ -31,7 +31,7 @@ const RunComparisonChart = (
     { over: 9, runs: 48 },
     { over: 10, runs: 55 }
   ];
-  
+
   return (
     <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
       <VictoryChart
@@ -39,8 +39,8 @@ const RunComparisonChart = (
         domain={{ x: [0, Math.max(...dataA.map(d => d.over), ...dataB.map(d => d.over))], y: [0, Math.max(...dataA.map(d => d.runs), ...dataB.map(d => d.runs))] }}
       >
         {/* Legend */}
-        <VictoryLegend 
-          x={100} 
+        <VictoryLegend
+          x={100}
           y={10}
           orientation="horizontal"
           gutter={20}

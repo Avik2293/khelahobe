@@ -1,9 +1,9 @@
 import React from 'react';
-import { View, StyleSheet,Text } from 'react-native';
+import { View, StyleSheet, Text } from 'react-native';
 import { VictoryPie, LineSegment } from 'victory-native';
-import { VictoryBar, VictoryChart, VictoryAxis,VictoryTheme,VictoryLine, VictoryLabel, VictoryGroup } from 'victory-native';
+import { VictoryBar, VictoryChart, VictoryAxis, VictoryTheme, VictoryLine, VictoryLabel, VictoryGroup } from 'victory-native';
 
-const BowlingInningsOfteam1 = ({data}) => {
+const BowlingInningsOfteam1 = ({ data }) => {
   // Sample data for the pie chart
   /*
   const data = [
@@ -18,28 +18,28 @@ const BowlingInningsOfteam1 = ({data}) => {
   ];
   */
 
-  console.log(data);
+  // console.log(data, "from run bowling innings of team");
   return (
     <View style={styles.container}>
       <VictoryPie
         radius={70}
         data={data.bowling}
-        labelPosition = {"centroid"}
+        labelPosition={"centroid"}
         labelPlacement={({ index }) => index
-            ? "parallel"
-            : "vertical"
+          ? "parallel"
+          : "vertical"
         }
-        labelIndicator={<LineSegment style = {{stroke:"black", strokeDasharray:1,fill: "none",}}/>}
+        labelIndicator={<LineSegment style={{ stroke: "black", strokeDasharray: 1, fill: "none", }} />}
         labelIndicatorInnerOffset={5}
         labelIndicatorOuterOffset={10}
-        
+
         labels={({ datum }) => `${datum.name}(${datum.run} রান)`}
-        labelComponent={<VictoryLabel angle={0} textAnchor="middle"/>}
+        labelComponent={<VictoryLabel angle={0} textAnchor="middle" />}
         //labelPosition={"centroid"}
         colorScale={["#ff9999", "#66b3ff", "#99ff99"]}
         style={{
           labels: {
-            
+
             fontSize: 10,
             //fill: '#000',
           },
@@ -55,9 +55,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     //backgroundColor: 'teal',
-    borderColor:'#d3d3d3',
-    borderBottomWidth:1,
-    height:250,
+    borderColor: '#d3d3d3',
+    borderBottomWidth: 1,
+    height: 250,
   },
 });
 
